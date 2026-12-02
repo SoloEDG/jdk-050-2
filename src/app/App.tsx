@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Atom, CircleDot, PanelLeft } from 'lucide-react';
+import { Atom, CircleDot, Cloud, PanelLeft, Waves } from 'lucide-react';
 import type { Experiment, Mark, Trial } from '../shared/types';
 import { DURATION } from '../shared/geometry';
 import { experimentKey } from '../shared/configKey';
@@ -8,12 +8,16 @@ import { FieldPanel, initialField, simulate } from '../features/field';
 import { Chamber, DetectorPanel, initialDetector, observe, visibleHits } from '../features/imaging';
 import { EventsPanel, filterEvents, initialFilter, nearestEvent, reconstruct } from '../features/events';
 import { importTrial, makeTrial, RecordsPanel, readTrials, writeTrials } from '../features/records';
+import { BeamStation } from '../features/beam';
 import { useClock } from './useClock';
 import { Transport } from './Transport';
 
 const initial: Experiment = { source: initialSource, field: initialField, detector: initialDetector };
 
+type LabView = 'beam' | 'chamber';
+
 export function App() {
+  const [view, setView] = useState<LabView>('beam');
   const [experiment, setExperiment] = useState(initial);
   const [filter, setFilter] = useState(initialFilter);
   const [selected, setSelected] = useState('');
@@ -63,9 +67,14 @@ export function App() {
 
   return <main className="lab">
     <header className="topbar">
-      <div className="brand"><div className="brand-icon"><Atom size={25}/></div><div><span className="edition mono">CLOUD CHAMBER / 020</span><h1>云室粒子轨迹实验台</h1></div></div>
-      <div className="stage-state mono"><CircleDot size={12}/> {clock.running ? '采集中' : '已暂停'}</div>
+      <div className="brand"><div className="brand-icon"><Atom size={25}/></div><div><span className="edition mono">JDK-050 / PHASE-SPACE · JDK-020 CLOUD CHAMBER</span><h1>束流相空间测量台</h1></div></div>
+      <div className="view-switch" role="tablist" aria-label="工作台切换">
+        <button type="button" role="tab" aria-selected={view === 'beam'} aria-pressed={view === 'beam'} onClick={() => setView('beam')}><Waves size={14}/>相空间测量台</button>
+        <button type="button" role="tab" aria-selected={view === 'chamber'} aria-pressed={view === 'chamber'} onClick={() => setView('chamber')}><Cloud size={14}/>云室轨迹实验台</button>
+      </div>
+      <div className="stage-state mono"><CircleDot size={12}/> {view === 'beam' ? '合成束采集中' : clock.running ? '采集中' : '已暂停'}</div>
     </header>
+    {view === 'beam' ? <BeamStation/> : <>
     <div className="workbench">
       <aside className="controls" aria-label="实验设置">
         <div className="column-heading"><PanelLeft size={14}/> 实验设置</div>
@@ -85,5 +94,6 @@ export function App() {
       </aside>
     </div>
     <footer className="footer mono"><span>JDK-020 / 合成二维观测</span><span>磁感应强度 T · 长度 mm · 时间 s</span></footer>
+    </>}
   </main>;
 }

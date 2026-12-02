@@ -1,0 +1,161 @@
+/* 束流相空间测量台 —— 独立前缀 bps，复用全局设计变量与 .segment/.range-label 等基础类 */
+
+.bps { max-width: 1720px; margin: 0 auto; padding: 2px 0 36px; }
+.bps-grid { display: grid; grid-template-columns: 296px minmax(0, 1fr) 404px; gap: 14px; align-items: start; }
+.bps-col { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.bps-card { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; min-width: 0; }
+.bps-card-head { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 1px solid var(--line); background: #e7eee8; border-radius: 8px 8px 0 0; }
+.bps-card-head h2 { font-size: 14px; }
+.bps-card-head h2 svg { color: #426f5a; }
+.bps-card-head .bps-head-right { margin-left: auto; display: flex; align-items: center; gap: 6px; }
+.bps-card-body { padding: 13px 14px; }
+.bps-card-body.tight { padding: 10px 12px; }
+
+/* 顶栏视图切换 */
+.view-switch { display: flex; gap: 2px; background: #dfe8e1; border: 1px solid #c6d4ca; border-radius: 6px; padding: 2px; }
+.view-switch button { display: flex; align-items: center; gap: 6px; border: 0; background: transparent; padding: 6px 12px; font-size: 12px; border-radius: 4px; color: var(--soft); white-space: nowrap; }
+.view-switch button[aria-pressed="true"] { background: #214739; color: #d9f2e4; box-shadow: 0 1px 3px rgba(20, 40, 32, .35); }
+.view-switch button:enabled:hover { background: #d2e0d7; color: var(--ink); }
+.view-switch button[aria-pressed="true"]:hover { background: #2a5a48; color: #eafff3; }
+
+/* 分段选择 */
+.bps-seg { display: flex; gap: 3px; background: #eef2ee; border: 1px solid var(--line); border-radius: 6px; padding: 3px; margin-bottom: 11px; }
+.bps-seg button { flex: 1; min-width: 0; border: 0; background: transparent; border-radius: 4px; padding: 6px 4px; font-size: 11.5px; line-height: 1.25; color: var(--soft); }
+.bps-seg button[aria-pressed="true"] { background: #356851; color: #fff; font-weight: 600; box-shadow: 0 1px 2px rgba(30, 60, 48, .3); }
+.bps-seg button:enabled:hover { background: #dfe9e2; }
+.bps-seg button[aria-pressed="true"]:hover { background: #3f775e; }
+.bps-seg.three button { font-size: 11px; }
+
+.bps-field { margin-top: 10px; }
+.bps-field > label, .bps-field .bps-field-label { display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; color: var(--soft); margin-bottom: 2px; }
+.bps-field output { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; color: #254c3c; }
+.bps-row { display: flex; align-items: center; gap: 6px; margin-top: 10px; font-size: 11.5px; color: var(--soft); }
+.bps-row input[type="number"] { width: 84px; margin-left: auto; }
+.bps-row select { flex: 1; font-size: 11.5px; padding: 4px 6px; }
+.bps-check { display: flex; align-items: flex-start; gap: 7px; margin-top: 10px; font-size: 11.5px; color: var(--soft); line-height: 1.4; cursor: pointer; }
+.bps-check input { margin-top: 2px; }
+
+/* 标记截面编辑卡 */
+.bps-mark { border: 1px solid var(--line); border-radius: 7px; padding: 10px 11px 6px; margin-top: 10px; background: #fbfdfa; }
+.bps-mark.active { border-color: #558a73; box-shadow: 0 0 0 2px rgba(85, 138, 115, .18); }
+.bps-mark-head { display: flex; align-items: center; gap: 7px; margin-bottom: 4px; }
+.bps-mark-badge { font-family: "IBM Plex Mono", monospace; font-size: 11px; font-weight: 600; color: #fff; background: #356851; border-radius: 4px; padding: 2px 7px; cursor: pointer; }
+.bps-mark-badge.s2 { background: #8a5a3b; }
+.bps-mark-head .bps-mark-title { font-size: 12px; font-weight: 700; }
+.bps-mark-head .bps-mark-tag { margin-left: auto; font-size: 10px; color: var(--soft); font-family: "IBM Plex Mono", monospace; }
+.bps-mark .bps-field { margin-top: 7px; }
+.bps-preset-row { display: flex; flex-wrap: wrap; gap: 5px; }
+.bps-preset-row button { font-size: 11px; padding: 5px 8px; border-radius: 5px; }
+.bps-preset-row button[aria-pressed="true"] { background: #2c614d; color: #fff; border-color: #2c614d; }
+
+/* 对照规格表 */
+.bps-spec { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 10.5px; margin-top: 4px; }
+.bps-spec th, .bps-spec td { padding: 4px 3px; text-align: right; border-bottom: 1px solid #e2e9e3; font-family: "IBM Plex Mono", monospace; overflow-wrap: anywhere; word-break: break-word; }
+.bps-spec th:first-child, .bps-spec td:first-child { width: 44%; text-align: left; font-family: "Source Sans 3", "PingFang SC", "Microsoft YaHei", sans-serif; color: var(--soft); }
+.bps-spec thead th { color: #356650; font-size: 10.5px; border-bottom: 1px solid #cdd9d1; }
+.bps-spec tbody tr:last-child td { border-bottom: 0; }
+.bps-spec .pos { color: #2f7d63; font-weight: 600; }
+.bps-spec .neg { color: #c05b86; font-weight: 600; }
+.bps-note { font-size: 10.5px; color: var(--soft); line-height: 1.55; margin-top: 8px; }
+
+/* 图表通用 */
+.bps-chart-wrap { width: 100%; }
+.bps-chart-wrap svg { display: block; width: 100%; height: auto; }
+.bps-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; padding: 2px 2px 0; font-size: 11px; color: var(--soft); }
+.bps-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.bps-swatch { width: 16px; height: 3px; border-radius: 2px; display: inline-block; }
+.bps-swatch.dash { background: repeating-linear-gradient(90deg, currentColor 0 5px, transparent 5px 9px); height: 2px; }
+.bps-chart-caption { font-size: 10.5px; color: var(--soft); line-height: 1.5; padding: 6px 2px 0; }
+.bps-chart-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.bps-mini-seg { display: flex; border: 1px solid var(--line); border-radius: 5px; overflow: hidden; }
+.bps-mini-seg button { border: 0; border-radius: 0; background: #f2f6f1; padding: 4px 9px; font-size: 11px; color: var(--soft); }
+.bps-mini-seg button[aria-pressed="true"] { background: #356851; color: #fff; }
+.bps-toggle-line { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; color: var(--soft); cursor: pointer; }
+.bps-toggle-line input { accent-color: var(--accent); }
+
+/* 示意图 */
+.bps-schematic svg { display: block; width: 100%; height: auto; }
+.bps-schematic .sec-hit { cursor: pointer; }
+.bps-schematic .sec-hit:hover .sec-bar { stroke-width: 4; }
+
+/* 证据图 */
+.bps-evidence-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.bps-section-tabs { display: flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.bps-section-tabs button { border: 0; border-radius: 0; padding: 5px 12px; font-size: 12px; font-family: "IBM Plex Mono", monospace; background: #f2f6f1; }
+.bps-section-tabs button[aria-pressed="true"] { background: #214739; color: #d9f2e4; }
+.bps-canvas-box { position: relative; margin-top: 9px; border: 1px solid #cdd9d1; border-radius: 6px; overflow: hidden; background: #fbfdfa; }
+.bps-canvas-box canvas { display: block; width: 100%; height: auto; }
+.bps-counts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; }
+.bps-count-cell { border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; background: #fbfdfa; }
+.bps-count-cell .n { font-family: "IBM Plex Mono", monospace; font-size: 16px; font-weight: 600; line-height: 1.2; }
+.bps-count-cell .t { font-size: 10px; color: var(--soft); line-height: 1.3; display: flex; align-items: center; gap: 4px; }
+.bps-count-cell .dot { width: 7px; height: 7px; }
+.bps-policy-note { font-size: 10.5px; color: var(--soft); line-height: 1.5; margin-top: 8px; }
+
+/* 发射度区间 */
+.bps-ibar-row { display: grid; grid-template-columns: 118px minmax(0, 1fr); gap: 8px; align-items: center; margin: 7px 0; }
+.bps-ibar-label { font-size: 11px; line-height: 1.3; color: var(--ink); min-width: 0; }
+.bps-ibar-label small { display: block; color: var(--soft); font-size: 10px; font-family: "IBM Plex Mono", monospace; }
+.bps-ibar-svg { width: 100%; height: 30px; display: block; }
+.bps-eps-table { width: 100%; border-collapse: collapse; font-size: 10.5px; margin-top: 8px; }
+.bps-eps-table th, .bps-eps-table td { padding: 4px 3px; border-bottom: 1px solid #e4ebe5; text-align: right; font-family: "IBM Plex Mono", monospace; white-space: nowrap; }
+.bps-eps-table th:first-child, .bps-eps-table td:first-child { text-align: left; font-family: "Source Sans 3", "PingFang SC", sans-serif; }
+.bps-eps-table thead th { color: #356650; }
+.bps-warn { display: flex; gap: 7px; align-items: flex-start; font-size: 11px; line-height: 1.5; border-radius: 6px; padding: 8px 10px; margin-top: 10px; }
+.bps-warn.ok { background: #e5f0e9; color: #2c614d; border: 1px solid #c2d8ca; }
+.bps-warn.warn { background: #faf0dd; color: #8a5a1e; border: 1px solid #ecd3a6; }
+.bps-warn.bad { background: #f7e4ec; color: #93395f; border: 1px solid #e6bfd0; }
+.bps-warn svg { flex-shrink: 0; margin-top: 1px; }
+
+/* 可约束性 / 罗盘 */
+.bps-rank-row { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.bps-rank-num { font-family: "IBM Plex Mono", monospace; font-size: 24px; font-weight: 600; color: #214739; line-height: 1; }
+.bps-rank-meta { font-size: 11px; color: var(--soft); }
+.bps-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 9px; }
+.bps-chip { font-size: 10.5px; border: 1px solid #e0b9c9; background: #f9edf2; color: #93395f; border-radius: 20px; padding: 3px 9px; line-height: 1.3; }
+.bps-chip.muted { border-color: var(--line); background: #f2f6f1; color: var(--soft); }
+.bps-null-list { list-style: none; margin: 8px 0 0; padding: 0; }
+.bps-null-list li { font-size: 10.5px; color: var(--soft); line-height: 1.5; padding: 4px 0; border-top: 1px dashed #dde6df; }
+.bps-null-list b { color: var(--ink); font-weight: 600; }
+.bps-compass-box { margin-top: 4px; }
+.bps-compass-box svg { width: 100%; height: auto; display: block; }
+.bps-recon-table { width: 100%; border-collapse: collapse; font-size: 10.5px; margin-top: 6px; }
+.bps-recon-table th, .bps-recon-table td { padding: 4px 3px; border-bottom: 1px solid #e4ebe5; text-align: right; font-family: "IBM Plex Mono", monospace; }
+.bps-recon-table th:first-child, .bps-recon-table td:first-child { text-align: left; font-family: "Source Sans 3", "PingFang SC", sans-serif; }
+.bps-recon-table thead th { color: #356650; }
+
+/* 记录面板 */
+.bps-record-form { display: flex; gap: 5px; }
+.bps-record-form input { width: 100%; font-size: 11.5px; }
+.bps-record-list { list-style: none; margin: 8px 0 0; padding: 0; max-height: 262px; overflow: auto; }
+.bps-record-list li { display: flex; align-items: center; gap: 4px; border-top: 1px solid var(--line); padding: 4px 0; }
+.bps-record-entry { display: flex; flex: 1; align-items: center; gap: 6px; min-width: 0; background: transparent; border-color: transparent; padding: 4px; text-align: left; }
+.bps-record-entry span { overflow-wrap: anywhere; font-size: 12px; }
+.bps-record-entry small { display: block; font-size: 10px; color: var(--soft); font-weight: 400; font-family: "IBM Plex Mono", monospace; }
+.bps-record-actions { display: flex; gap: 2px; flex-shrink: 0; }
+.bps-record-actions .icon { width: 26px; height: 26px; }
+.bps-status { font-size: 11px; color: #2c614d; padding: 7px 0 0; line-height: 1.45; }
+.bps-status:empty { display: none; }
+.bps-empty { font-size: 11px; color: var(--soft); padding: 8px 0; }
+.bps-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; margin-top: 16px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 10px; color: var(--soft); font-family: "IBM Plex Mono", monospace; }
+
+@media (max-width: 1360px) {
+  .bps-grid { grid-template-columns: 280px minmax(0, 1fr); }
+  .bps-analysis { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+  .bps-analysis .bps-card.records-card { grid-column: 1 / -1; }
+}
+@media (max-width: 900px) {
+  .bps { padding: 0 12px 28px; }
+  .bps-grid { grid-template-columns: 1fr; }
+  .bps-stage { order: 1; }
+  .bps-controls { order: 2; }
+  .bps-analysis { order: 3; grid-template-columns: 1fr; }
+  .view-switch button { padding: 6px 8px; font-size: 11px; }
+  .view-switch button svg { display: none; }
+}
+@media (max-width: 625px) {
+  .topbar { flex-wrap: wrap; row-gap: 8px; }
+  .view-switch { order: 3; width: 100%; }
+  .view-switch button { flex: 1; justify-content: center; }
+  .topbar .stage-state { margin-left: auto; }
+}
